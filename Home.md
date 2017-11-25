@@ -18,4 +18,4 @@
 ***
 
 ## A faire
-...
+1. Mesh colliders pour les géoms. Possible dans Blender je pense ? Comment les gérer ensuite dans le moteur.
