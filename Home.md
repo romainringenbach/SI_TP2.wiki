@@ -8,15 +8,38 @@
 5. Centré le curseur de la souris au centre du canvas et non au centre de la fenêtre pour les mouvements de caméra.
 6. Ajouté un style `css` pour le fichier `html` de la scène pour régler séparément le style des éléments, notamment taille du canvas, style des menus etc.
 7. Ajouté le support jQuery dans la scène exemple. (Peut être utile pour plein de trucs, notamment manipulation du DOM et création d'une UI pour les controls)
-8. Ajouté support pour une modification temporelle dans les shaders (utile pour le noise par exemple, implémenté dans le shader oldMovie). Envoie les millisecondes de l'heure actuelle à une variable uTime dans le shader. 
+8. Ajouté support pour une modification temporelle dans les shaders (utile pour le noise par exemple, implémenté dans le shader oldMovie). Envoie les millisecondes de l'heure actuelle à une variable uTime dans le shader.
+9. Création d'une première version d'un shader cartoon
+10. Support de tous les environnements webgl
 
 ***
 
 ## En cours
 1. Menu pour les shaders
 2. Meilleur contrôle de la caméra à la souris
+3. Convertiseur d'obj
 
 ***
 
 ## A faire
-1. Mesh colliders pour les géoms. Possible dans Blender je pense ? Comment les gérer ensuite dans le moteur.
+
+1. Amélioration du code (général)
+  1. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example)
+  2. Séparation définitive de la partie librairie des examples (éventuellement, création d'un code min.js pour charger toute la librairie d'un coup, éventuellement plusieurs version, atomicGL pure, atomicGL avec IHM intégré)
+2. Amélioration de l'IHM
+  1. Gestion séparée des objets vis à vis des shaders ? Genre possibilité dans le xml de créer des groupes finit ?
+3. Gestion des collisions
+  1. Mesh colliders pour les géoms. Possible dans Blender je pense ? Comment les gérer ensuite dans le moteur.
+4. Shaders
+5. Son spatial
+6. Scène
+  1. Scène de test
+    1. Trouver quelques modèles 3D
+      - Cactus
+      - Personnages
+      - Un bâtiments
+      - Quelques petits éléments
+    2. Créer le xml associé à la scène
+    3. Créer le fichier de test (html) associer à la scène
+  2. Scène de présentation
+    1. Faire un plan de définitions
