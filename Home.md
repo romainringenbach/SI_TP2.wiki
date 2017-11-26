@@ -32,6 +32,11 @@
   1. Mesh colliders pour les géoms. Possible dans Blender je pense ? Comment les gérer ensuite dans le moteur.
 ### Shaders
 ### Son spatial
+### Utilitaire d'import
+  1. Revoir l'import des obj avec  [assimp2json](https://github.com/acgessler/assimp2json)
+  2. Intégrer l'import de scène depuis blender
+### Animation
+  1. À réflêchir
 ### Scène
   #### Scène de test
     1. Trouver quelques modèles 3D
