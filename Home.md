@@ -23,17 +23,17 @@
 
 ## A faire
 
-1. Amélioration du code (général)
+### Amélioration du code (général)
   1. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example)
   2. Séparation définitive de la partie librairie des examples (éventuellement, création d'un code min.js pour charger toute la librairie d'un coup, éventuellement plusieurs version, atomicGL pure, atomicGL avec IHM intégré)
-2. Amélioration de l'IHM
+### Amélioration de l'IHM
   1. Gestion séparée des objets vis à vis des shaders ? Genre possibilité dans le xml de créer des groupes finit ?
-3. Gestion des collisions
+### Gestion des collisions
   1. Mesh colliders pour les géoms. Possible dans Blender je pense ? Comment les gérer ensuite dans le moteur.
-4. Shaders
-5. Son spatial
-6. Scène
-  1. Scène de test
+### Shaders
+### Son spatial
+### Scène
+  #### Scène de test
     1. Trouver quelques modèles 3D
       - Cactus
       - Personnages
@@ -41,5 +41,5 @@
       - Quelques petits éléments
     2. Créer le xml associé à la scène
     3. Créer le fichier de test (html) associer à la scène
-  2. Scène de présentation
+  #### Scène de présentation
     1. Faire un plan de définitions
