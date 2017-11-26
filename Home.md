@@ -8,6 +8,7 @@
 5. Centré le curseur de la souris au centre du canvas et non au centre de la fenêtre pour les mouvements de caméra.
 6. Ajouté un style `css` pour le fichier `html` de la scène pour régler séparément le style des éléments, notamment taille du canvas, style des menus etc.
 7. Ajouté le support jQuery dans la scène exemple. (Peut être utile pour plein de trucs, notamment manipulation du DOM et création d'une UI pour les controls)
+8. Ajouté support pour une modification temporelle dans les shaders (utile pour le noise par exemple, implémenté dans le shader oldMovie). Envoie les millisecondes de l'heure actuelle à une variable uTime dans le shader. 
 
 ***
 
