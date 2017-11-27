@@ -35,8 +35,9 @@
 ### Utilitaire d'import
   1. Revoir l'import des obj avec  [assimp2json](https://github.com/acgessler/assimp2json)
   2. Intégrer l'import de scène depuis blender
+     Faut qu'on en discute avec le prof. Faut trouver le moyen d'avoir un export depuis Blender (ou autre) qui donne un fichier xml (parce qu'il y a déjà un loader d'xml dans le moteur) simple, aussi simple que celui du prof, avec ptet quelques catégories en plus. Comme ça on repart pas de zéro mais de la base qu'on a déjà, qui fonctionne bien, mais en ayant la possibilité d'ajouter des features.
 ### Animation
-  1. À réflêchir
+  1. À réfléchir
 ### Scène
   #### Scène de test
     1. Trouver quelques modèles 3D
