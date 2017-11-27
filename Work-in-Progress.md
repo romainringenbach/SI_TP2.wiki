@@ -19,7 +19,8 @@
 1. Menu pour les shaders
 2. Meilleur contrôle de la caméra à la souris
 3. Convertiseur d'obj
-4. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example).
+4. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example)
+5. Capturer la souris dans le canvas
 
 ***
 
