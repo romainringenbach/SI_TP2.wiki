@@ -18,14 +18,14 @@
 1. Menu pour les shaders
 2. Meilleur contrôle de la caméra à la souris
 3. Convertiseur d'obj
+4.   1. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example).
 
 ***
 
 ## A faire
 
 ### Amélioration du code (général)
-  1. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example)
-  2. Séparation définitive de la partie librairie des examples (éventuellement, création d'un code min.js pour charger toute la librairie d'un coup, éventuellement plusieurs version, atomicGL pure, atomicGL avec IHM intégré)
+  1. Séparation définitive de la partie librairie des examples (éventuellement, création d'un code min.js pour charger toute la librairie d'un coup, éventuellement plusieurs version, atomicGL pure, atomicGL avec IHM intégré)
 ### Amélioration de l'IHM
   1. Gestion séparée des objets vis à vis des shaders ? Genre possibilité dans le xml de créer des groupes finit ?
 ### Gestion des collisions
