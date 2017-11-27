@@ -32,6 +32,8 @@
   1. Mesh colliders pour les géoms. Possible dans Blender je pense ? Comment les gérer ensuite dans le moteur.
 ### Shaders
 ### Son spatial
+### Lumières
+  1. Pour l'instant l'unique lumière (le "soleil") de la scène test est créée et push dans la fonction *webGLStart* du fichier `atomicGL2App.js`. Ce serait bien de pouvoir décrire les lumières dans le fichier `xml` de chaque scène et de parser ces lumières puis de les ajouter dans le code du xmloader.
 ### Utilitaire d'import
   1. Revoir l'import des obj avec  [assimp2json](https://github.com/acgessler/assimp2json)
   2. Intégrer l'import de scène depuis blender
