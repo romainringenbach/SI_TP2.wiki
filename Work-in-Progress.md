@@ -12,7 +12,7 @@
 9. Création d'une première version d'un shader cartoon
 10. Support de tous les environnements webgl
 11. Séparé le code `js` du fichier de scene `html`. Créé un fichier `atomicGL2App.js` qui contient les fonctions d'init du moteur et la draw loop. Créé un fichier `atomicGL2Controls.js` qui contient tout ce qui touche aux déplacements de la caméra et aux touches de menus.
-12. Ajouté un tag `LIGHTS` dans le fichier `xml` de scène pour déclarer des lumières plutôt que de les avoir en dur dans la fonction d'init du moteur. Attention cependant, si vous déclarez plus d'une lumière dans la scène et que les shaders n'en utilisent qu'une, vous ne verrez pas la différence. Pour l'instant aucun shader n'utilise plus d'une lumière.
+12. Ajouté un tag `LIGHTS` dans le fichier `xml` de scène pour déclarer des lumières plutôt que de les avoir en dur dans la fonction d'init du moteur. Attention cependant, si vous déclarez plus d'une lumière dans la scène et que les shaders n'en utilisent qu'une, vous ne verrez pas la différence. Pour l'instant aucun shader n'utilise plus d'une lumière. On peut déclarer des pointLights ou la couleur de la lumière ambiante.
 ***
 
 ## En cours
@@ -20,7 +20,7 @@
 2. Meilleur contrôle de la caméra à la souris
 3. Convertiseur d'obj
 4. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example)
-5. Capturer la souris dans le canvas
+5. Capturer la souris dans le canvas ?
 
 ***
 
@@ -35,14 +35,12 @@
 ### Shaders
 ### Son spatial
 ### Lumières
-  1. Pour l'instant l'unique lumière (le "soleil") de la scène test est créée et push dans la fonction *webGLStart* du fichier `atomicGL2App.js`. Ce serait bien de pouvoir décrire les lumières dans le fichier `xml` de chaque scène et de parser ces lumières puis de les ajouter dans le code du xmloader.
 ### Utilitaire d'import
   1. Revoir l'import des obj avec  [assimp2json](https://github.com/acgessler/assimp2json)
   2. Intégrer l'import de scène depuis blender
      Faut qu'on en discute avec le prof. Faut trouver le moyen d'avoir un export depuis Blender (ou autre) qui donne un fichier xml (parce qu'il y a déjà un loader d'xml dans le moteur) simple, aussi simple que celui du prof, avec ptet quelques catégories en plus. Comme ça on repart pas de zéro mais de la base qu'on a déjà, qui fonctionne bien, mais en ayant la possibilité d'ajouter des features.
 ### Animation
-  1. À réfléchir. Les rotations, translations tout ça, on devrait pouvoir faire avec le code existant. Les squelettes et tout on peut oublier d'ici janvier je pense, trop compliqué de coder ça de zéro.
-Pour les animations de base, faut pouvoir indiquer quand commence une transform sur un objet, combien de temps elle dure, sa trajectoire etc.
+  1. À réfléchir. Les rotations, translations tout ça, on devrait pouvoir faire avec le code existant. Les squelettes et tout on peut oublier d'ici janvier je pense, trop compliqué de coder ça de zéro. Pour les animations de base, faut pouvoir indiquer quand commence une transform sur un objet, combien de temps elle dure, sa trajectoire etc.
 ### Scène
   #### Scène de test
     1. Trouver quelques modèles 3D
