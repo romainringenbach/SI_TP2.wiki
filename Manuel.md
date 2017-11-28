@@ -12,8 +12,10 @@ La taille du canvas se règle dans le fichier `glstyle.css`.
 ```
 
 ## Controls
-
-1. Shaders Menu
-
-   Pour faire apparaître et disparaître le menu des shaders, appuyez sur la touche _suppr_ du pavé numérique.
-   Pour changer un shader, appuyez sur la touche *p*.
+* zqsd : se déplacer
+* p : shader cartoon
+* o : shader old movie
+* DecimalPoint ('.' ou suppr sur le pad numérique) : afficher un ptit cadre avec le nom du shader utilisé
+* m : affichage d'un menu
+* space : monter
+* ctrl : descendre
