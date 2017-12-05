@@ -21,7 +21,8 @@
 1. Menu pour les shaders
 2. Meilleur contrôle de la caméra à la souris
 3. Capturer la souris dans le canvas ?
-4. Implémentation d'un convertiseur fbx -> atomiGL(XML)
+4. Implémentation d'un convertisseur fbx -> atomiGL(XML) (Gestion de la scène)
+5. Ajouter convertisseur .obj vers .js -> Essayer de séparer l'objet en plusieurs "sous-objets" pour chaque matériau
 
 ***
 
