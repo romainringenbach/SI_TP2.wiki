@@ -15,6 +15,7 @@ La taille du canvas se règle dans le fichier `glstyle.css`.
 * zqsd : se déplacer
 * p : shader cartoon
 * o : shader old movie
+* f : shader brouillard
 * DecimalPoint ('.' ou suppr sur le pad numérique) : afficher un ptit cadre avec le nom du shader utilisé
 * m : affichage d'un menu
 * space : monter
