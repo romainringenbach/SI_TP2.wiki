@@ -15,14 +15,15 @@
 12. Ajouté un tag `LIGHTS` dans le fichier `xml` de scène pour déclarer des lumières plutôt que de les avoir en dur dans la fonction d'init du moteur. Attention cependant, si vous déclarez plus d'une lumière dans la scène et que les shaders n'en utilisent qu'une, vous ne verrez pas la différence. Pour l'instant aucun shader n'utilise plus d'une lumière. On peut déclarer des pointLights ou la couleur de la lumière ambiante.
 13. Convertisseur obj -> js (gère des meshs avec des triangles, ou des parallélépipèdes)
 14. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example)
+15. Implémenté un contrôle souris type FPS.
+16. Capture de la souris dans le canvas.
+17. Implémenté fullscreen.
 ***
 
 ## En cours
 1. Menu pour les shaders
-2. Meilleur contrôle de la caméra à la souris
-3. Capturer la souris dans le canvas ?
-4. Implémentation d'un convertisseur fbx -> atomiGL(XML) (Gestion de la scène)
-5. Ajouter convertisseur .obj vers .js -> Essayer de séparer l'objet en plusieurs "sous-objets" pour chaque matériau
+2. Implémentation d'un convertisseur fbx -> atomiGL(XML) (Gestion de la scène)
+3. Ajouter convertisseur .obj vers .js -> Essayer de séparer l'objet en plusieurs "sous-objets" pour chaque matériau
 
 ***
 
