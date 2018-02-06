@@ -18,7 +18,7 @@
 - [x] Implémenté un contrôle souris type FPS.
 - [x] Capture de la souris dans le canvas.
 - [x] Implémenté fullscreen.
-- [x] Animations : rotations, translations, scale, ça marche. Basée sur le temps de `atomicGL2Clock`.
+- [x] Animations : rotations, translations, scale, ça marche. Basée sur le temps de `atomicGL2Clock`. On indique les transformations à effectuer dans les balises `XML` `<TRANSFORM>` pour chaque objet ou groupe d'objets.
 
 ***
 
