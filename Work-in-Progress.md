@@ -18,6 +18,7 @@
 - [x] Implémenté un contrôle souris type FPS.
 - [x] Capture de la souris dans le canvas.
 - [x] Implémenté fullscreen.
+- [x] Animations : rotations, translations, scale, ça marche. Basée sur le temps de `atomicGL2Clock`.
 
 ***
 
@@ -60,8 +61,6 @@ Pour les sons positionnels, on peut régler les attributs du [panner](https://gi
 - [ ] Mesh colliders pour les géoms. Possible dans Blender je pense ? Comment les gérer ensuite dans le moteur.
 ### Utilitaire d'import
 - [ ] Intégrer l'import de scène depuis blender/Maya/etc. Développer un loader de scène, comme ceux qu'on peut trouver dans Three, Babylon, etc.
-### Animation
-- [x] Rotations, Translations, ça marche. Basée sur le temps de `atomicGL2Clock`.
 ### Scène
 #### Scène de présentation
     1. Faire un plan de définitions
