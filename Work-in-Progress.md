@@ -56,10 +56,12 @@ Pour les sons positionnels, on peut régler les attributs du [panner](https://gi
 - [ ] Eventuellement, création d'un code min.js pour charger toute la librairie d'un coup, éventuellement plusieurs version, atomicGL pure, atomicGL avec IHM intégré)
 ### Amélioration de l'IHM
 - [ ] Gestion séparée des objets vis à vis des shaders ? Genre possibilité dans le xml de créer des groupes finit ?
+- [ ] Meilleure interface web pour la scène. Intégration de menus/sliders/boutons pour modifier des variables (vitesse caméra, variables des shaders, sons...)
 ### Gestion des collisions
 - [ ] Mesh colliders pour les géoms. Possible dans Blender je pense ? Comment les gérer ensuite dans le moteur.
 ### Utilitaire d'import
 - [ ] Intégrer l'import de scène depuis blender/Maya/etc. Développer un loader de scène, comme ceux qu'on peut trouver dans Three, Babylon, etc.
+### Sons
 - [ ] Meilleure intrégration de Howler, notamment mise à jour de la rotation du listener, via Howler.rotation(). Meilleure gestion des sons spatialisés, déclenchement uniquement quand le listener s'approche de la source. Gestion des fadein fadeout quand une source spatialisée se lance les ambiances doivent fadeout, puis fadein quand on s'éloigne de la source spatialisée.
 ### Scène
 #### Scène de présentation
