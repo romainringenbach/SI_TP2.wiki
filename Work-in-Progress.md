@@ -15,14 +15,14 @@
 12. Ajouté un tag `LIGHTS` dans le fichier `xml` de scène pour déclarer des lumières plutôt que de les avoir en dur dans la fonction d'init du moteur. Attention cependant, si vous déclarez plus d'une lumière dans la scène et que les shaders n'en utilisent qu'une, vous ne verrez pas la différence. Pour l'instant aucun shader n'utilise plus d'une lumière. On peut déclarer des pointLights ou la couleur de la lumière ambiante.
 13. Convertisseur obj -> js (gère des meshs avec des triangles, ou des parallélépipèdes)
 14. Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example)
-15. Implémenté un contrôle souris type FPS.
-16. Capture de la souris dans le canvas.
-17. Implémenté fullscreen.
+- [x] Implémenté un contrôle souris type FPS.
+- [x] Capture de la souris dans le canvas.
+- [x] Implémenté fullscreen.
 
 ***
 
 ## Sons et sons spatiaux
-On utilise Howlerjs pour le son et les sons spatiaux. Les fichiers sont dans le dossier `sounds/` au format `webm`. D'autres formats sont utilisables.
+On utilise [Howler](https://github.com/goldfire/howler.js) pour le son et les sons spatiaux. Les fichiers sont dans le dossier `sounds/` au format `webm`. D'autres formats sont utilisables.
 Pour moins d'emmerdes avec le web audio, les différents sons sont assemblés dans un seul et même fichier, avec [AudioSprite](https://www.nomisoft.co.uk/articles/audio-sprites-with-howler-js). Le fichier `json` résultant de la manip se place aussi dans le dossier `sounds/`.
 Perso je fais un `json` + fichier `webm` pour les sfx et un pour les musiques d'ambiance.
 On indique ensuite les sons à charger dans le xml entre les balises `<SOUNDS>`. Les sons seront chargés dans `atomicGL2xml.2.js`.
