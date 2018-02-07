@@ -23,7 +23,7 @@
 
 ***
 
-## [x] Sons et sons spatiaux
+## - [x] Sons et sons spatiaux
 
 On utilise [Howler](https://github.com/goldfire/howler.js) pour le son et les sons spatiaux. Les fichiers sont dans le dossier `sounds/` au format `webm`. D'autres formats sont utilisables.
 Pour moins d'emmerdes avec le web audio, les différents sons sont assemblés dans un seul et même fichier, avec [AudioSprite](https://www.nomisoft.co.uk/articles/audio-sprites-with-howler-js). Le fichier `json` résultant de la manip se place aussi dans le dossier `sounds/`.
@@ -53,7 +53,7 @@ Pour les sons positionnels, on peut régler les attributs du [panner](https://gi
 
 ***
 
-## [x] Les lumières
+## - [x] Les lumières
 
 Le moteur comprend actuellement trois types de lumières, une lumière ambiante, une lumière type point de lumière, et une lumière directionnelle:
 
@@ -128,7 +128,7 @@ if(uPointLightNumber >0){
 
 ***
 
-## [x] Animations
+## - [x] Animations
 
 Les animations sont disponible, dans le cas des transformations, pour la position, la rotation et la mise à l'échelle. Exemple de déclaration :
 
