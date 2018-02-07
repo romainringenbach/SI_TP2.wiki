@@ -12,7 +12,8 @@
 - [x] Support de tous les environnements webgl
 - [x] Séparé le code `js` du fichier de scene `html`. Créé un fichier `atomicGL2App.js` qui contient les fonctions d'init du moteur et la draw loop. Créé un fichier `atomicGL2Controls.js` qui contient tout ce qui touche aux déplacements de la caméra et aux touches de menus.
 - [x] Ajouté un tag `LIGHTS` dans le fichier `xml` de scène pour déclarer des lumières plutôt que de les avoir en dur dans la fonction d'init du moteur. Attention cependant, si vous déclarez plus d'une lumière dans la scène et que les shaders n'en utilisent qu'une, vous ne verrez pas la différence. Pour l'instant aucun shader n'utilise plus d'une lumière. On peut déclarer des pointLights ou la couleur de la lumière ambiante.
-- [x] Convertisseur obj -> js (gère des meshs avec des triangles, ou des parallélépipèdes)
+- [x] Convertisseur obj -> js en Python (gère des meshs avec des triangles, ou des parallélépipèdes)
+- [x] Parser FBX -> XML basique pour passer plus facilement d'un projet sous Maya vers le sceneGraph
 - [x] Simplifier la création de fichier examples (factoriser le code en ce qui commun à tous les exemples, et ce qui est propre à chaque example)
 - [x] Implémenté un contrôle souris type FPS.
 - [x] Capture de la souris dans le canvas.
@@ -58,7 +59,7 @@ Pour les sons positionnels, on peut régler les attributs du [panner](https://gi
 
 - [x] Ambiant lights, point lights, directional lights
 
-Le moteur comprend actuellement trois types de lumières, une lumière ambiante, une lumière type point de lumière, et une lumière directionnelle:
+Le moteur comprend actuellement trois types de lumières, une lumière ambiante, une lumière type point de lumière, et une lumière directionnelle :
 
 ```XML
 <LIGHT id="moon" type="directional" direction="0.0,2,10" color="0.05,0.05,0.3">light1</LIGHT>
