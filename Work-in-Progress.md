@@ -20,7 +20,10 @@
 - [x] Animations : rotations, translations, scale, ça marche. Basée sur le temps de `atomicGL2Clock`. On indique les transformations à effectuer dans les balises `XML` `<TRANSFORM>` pour chaque objet ou groupe d'objets.
 - [x] Implementation d'une meilleur gestion des lumières, ainsi que plus d'options sur celles-ci, ainsi qu'un nouveau type : lumière directionnelle. 
 - [x] Animations des lumières sur le même principes
-- [x] Sons et sons spatiaux
+
+***
+
+## Sons et sons spatiaux [x]
 
 On utilise [Howler](https://github.com/goldfire/howler.js) pour le son et les sons spatiaux. Les fichiers sont dans le dossier `sounds/` au format `webm`. D'autres formats sont utilisables.
 Pour moins d'emmerdes avec le web audio, les différents sons sont assemblés dans un seul et même fichier, avec [AudioSprite](https://www.nomisoft.co.uk/articles/audio-sprites-with-howler-js). Le fichier `json` résultant de la manip se place aussi dans le dossier `sounds/`.
