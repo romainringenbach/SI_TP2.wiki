@@ -23,7 +23,7 @@
 
 ***
 
-## Sons et sons spatiaux [x]
+## [x] Sons et sons spatiaux
 
 On utilise [Howler](https://github.com/goldfire/howler.js) pour le son et les sons spatiaux. Les fichiers sont dans le dossier `sounds/` au format `webm`. D'autres formats sont utilisables.
 Pour moins d'emmerdes avec le web audio, les différents sons sont assemblés dans un seul et même fichier, avec [AudioSprite](https://www.nomisoft.co.uk/articles/audio-sprites-with-howler-js). Le fichier `json` résultant de la manip se place aussi dans le dossier `sounds/`.
