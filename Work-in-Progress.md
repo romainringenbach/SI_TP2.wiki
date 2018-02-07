@@ -53,7 +53,7 @@ Pour les sons positionnels, on peut régler les attributs du [panner](https://gi
 
 ***
 
-## Les lumières
+## [x] Les lumières
 
 Le moteur comprend actuellement trois types de lumières, une lumière ambiante, une lumière type point de lumière, et une lumière directionnelle:
 
@@ -128,7 +128,7 @@ if(uPointLightNumber >0){
 
 ***
 
-## Animations
+## [x] Animations
 
 Les animations sont disponible, dans le cas des transformations, pour la position, la rotation et la mise à l'échelle. Exemple de déclaration :
 
