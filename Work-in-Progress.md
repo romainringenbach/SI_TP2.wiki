@@ -18,6 +18,7 @@
 - [x] Capture de la souris dans le canvas.
 - [x] Implémenté fullscreen.
 - [x] Animations : rotations, translations, scale, ça marche. Basée sur le temps de `atomicGL2Clock`. On indique les transformations à effectuer dans les balises `XML` `<TRANSFORM>` pour chaque objet ou groupe d'objets.
+- [x] Animations des lumières : implémentées selon le même principe.
 
 ***
 
@@ -50,6 +51,113 @@ Pour les sons positionnels, on peut régler les attributs du [panner](https://gi
 
 ***
 
+## Les lumières
+
+Le moteur comprend actuellement trois types de lumières, une lumière ambiante, une lumière type point de lumière, et une lumière directionnelle:
+
+```XML
+<LIGHT id="moon" type="directional" direction="0.0,2,10" color="0.05,0.05,0.3">light1</LIGHT>
+<LIGHT id="ambient_1" type="ambient" color="0.1,0.1,0.2">ambient1</LIGHT>
+<LIGHT id="lamp_1" type="point" position="0.0,1.0,0.0" color="1.0,0.2,0.0" scope="2.0" absolutePos="1">lamp1</LIGHT>
+```
+
+Le scope correspond à la portée de la lumière et peut utilisé dans les shaders, et absolutePos définit si la lumière est fixe ou se déplace avec la caméra.
+
+Le nombre de lumière supportée dépend toujours du nombre de lumières supportée dans les shaders. Néanmoins, il est possible d'implémenter des shaders pouvant itéré sur les lumières.
+
+Par défaut, la lumière ambiante reste unique et déclarée comme une uniforme à part entière. Les autres sont déclarée en tableau dont les indices corresponde d'un tableau à l'autre:
+
+```C
+// ambient
+uniform vec3 uAmbientColor;
+
+uniform int uPointLightNumber;
+uniform vec3 uPointLightPositions[100];
+uniform vec3 uPointLightColors[100];
+uniform float uPointLightScope[100]; //100
+uniform float uPointLightAbsolutePosition[100];
+uniform int uPointLightType[100];
+
+uniform mat4 uVMatrix;
+```
+
+la matrice uVMatrix est une matrice de passage du monde à la camera.
+
+Example pour le phong:
+
+```C
+if(uPointLightNumber >0){
+  for(int i = 0; i != 100 ; i++){
+    if(i == uPointLightNumber){ // Évite d'itéré sur 100 lumière quand seule deux sont déclarées
+      break;
+    }
+    vec3 lightColor = uPointLightColors[i];
+    vec3 lightPosition = uPointLightPositions[i];
+
+    if(uPointLightType[i] == 1){ // Si point light et si position absolue :
+      if(uPointLightAbsolutePosition[i] != 0.0){
+
+        lightPosition =  vec4(uVMatrix * vec4(lightPosition,1.0)).xyz;
+
+      }
+      lightDirection = lightPosition - vPosition.xyz;
+    } else if (uPointLightType[i] == 2){
+      lightDirection = vec4(uVMatrix * vec4(lightPosition,1.0)).xyz;
+    }
+
+    // Calcul de phongI selon formule du Phong
+
+    if(uPointLightType[i] == 1){ // Point light
+      if(uPointLightScope[i] == -1.0){ // Non utilisation du scope
+        phongFinal = phongFinal + phongI/length(lightDirection); // Version classique
+      } else { // Utilisation du scope
+        if(uPointLightScope[i] > length(lightDirection)){
+          phongFinal = phongFinal + phongI*(uPointLightScope[i]-length(lightDirection))/uPointLightScope[i]; // Permet d'obtenir un lissage de l'intensité de la lumière selon la portée de celle-ci
+        }
+      }
+    } else if(uPointLightType[i] == 2){ // Lumière directionnelle
+      phongFinal = phongFinal + phongI; // Ne prend pas en compte une distance. Il est conseillé dans les déclarations de lumières et baisser l'intensité de ces dernières
+    }
+
+  }
+
+}
+```
+
+***
+
+## Animations
+
+Les animations sont disponible, dans le cas des transformations, pour la position, la rotation et la mise à l'échelle. Exemple de déclaration :
+
+```XML
+<TRANSFORM id="transform_donjon1" translate="-10.0,0.05+0.01*t,-40.0" rotaxis="0.0,1.0,0.0" angle="90.0+t" scale="1.0,1.0,1.0">
+    <OBJECT3D id="obj_donjon1Base" shader="texDiffNormalMapProg">donjon1Base</OBJECT3D>
+    <OBJECT3D id="donjon1Bois" shader="texDiffNormalMapProg">donjon1Bois</OBJECT3D>
+    <OBJECT3D id="obj_donjon1Fenetre" shader="texDiffProg">donjon1Fenetre</OBJECT3D>
+    <OBJECT3D id="obj_donjon1Mur" shader="texDiffNormalMapProg">donjon1Mur</OBJECT3D>
+    <OBJECT3D id="obj_donjon1Sol" shader="texDiffProg">donjon1Sol</OBJECT3D>
+    <OBJECT3D id="donjon1Toiture" shader="texDiffNormalMapProg">donjon1Toiture</OBJECT3D>
+</TRANSFORM>
+```
+
+Le système d'animation reconnait la variable t, qui est le temps écoulée depuis le début du lancement de la scène, mais aussi les fonctions de la bibliothèque Math.
+
+Pour les lumières, la position (ou la direction, selon si c'est une lumière directionnelle), la couleur, et la portée peuvent être animées :
+
+```XML
+<LIGHT id="sun" type="directional" direction="0.0,Math.sin(t/20000)*100,Math.cos(t/20000)*-100" color="0.8*Math.ceil(Math.sin(t/20000))/100.0,(0.5*Math.sin(t/20000))*Math.ceil(Math.sin(t/20000))/100.0,(0.5*Math.sin(t/20000))*Math.ceil(Math.sin(t/20000))/100.0">light1</LIGHT>
+```
+
+Ici c'est un exemple d'animation une lumière directionnelle représentant le soleil. En utilisant les fonctions sinus sur l'axe y et cosinus sur l'axe z avec pour variable le temps, nous pouvons recréer la direction pris par les rayons du soleil en fonction du temps écoulé.
+
+En utilisant la fonction sinus avec le même paramètre sur le bleu et le vert, on peut faire varier ses derniers en fonction de l'angle de la direction des rayons du soleil, donc en fonction de la hauteur de celui ci, de sorte à se que le soleil rase la scène (en se levant et en se couchant) avec une lumière rouge, qui tendra vers le jaune quand il sera à son maximum.
+
+_*Math.ceil(Math.sin(t/20000)) permet de mettre la couleur à 0 lors que la direction du soleil fait qui est en dessous de la scène, et à un lorsque celui ci éclaire la scène, cela à été fait pour palier au manque de gestion de l'ombre sur le moteur_
+
+
+***
+
 ## A faire
 
 ### Amélioration du code (général)
@@ -63,6 +171,3 @@ Pour les sons positionnels, on peut régler les attributs du [panner](https://gi
 - [ ] Intégrer l'import de scène depuis blender/Maya/etc. Développer un loader de scène, comme ceux qu'on peut trouver dans Three, Babylon, etc.
 ### Sons
 - [ ] Meilleure intrégration de Howler, notamment mise à jour de la rotation du listener, via Howler.rotation(). Meilleure gestion des sons spatialisés, déclenchement uniquement quand le listener s'approche de la source. Gestion des fadein fadeout quand une source spatialisée se lance les ambiances doivent fadeout, puis fadein quand on s'éloigne de la source spatialisée.
-### Scène
-#### Scène de présentation
-    1. Faire un plan de définitions
